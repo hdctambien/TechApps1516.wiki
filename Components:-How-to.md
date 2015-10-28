@@ -41,4 +41,34 @@ For the Sync method, you need to set all of your component's variable values to 
     }
 
 ###3b: Clone
+When you clone, first make a new object of your Component's type. Then set all its variables to equal yours. Next, set its entity to the entity given. Finally, return the component you created. The PhysicsComponent code looks like this:
 
+    public Component clone(Entity entity) 
+    {
+        PhysicsComponent clone = new PhysicsComponent();
+        clone.xVel = xVel;
+        clone.yVel = yVel;
+        clone.xAcc = xAcc;
+        clone.yAcc = yAcc;
+        clone.setEntity(entity);
+        return clone;
+    }
+
+###3c: Has Variable
+This method indicates whether your component contains a variable with the given variable name. Return true if you have that variable and false otherwise. Here is the PhysicsComponent code:
+
+public boolean hasVariable(String varname) 
+	{
+		switch(varname)
+		{
+			case "velocityX":
+			case "velocityY":
+			case "heading":
+			case "xAcc":
+			case "yAcc":
+				return true;
+			default: return false;
+		}
+	}
+
+Note that the string variable names aren't necessarily the same as the private variable that PhysicsComponent contains. These variable names were set in our protocol document and the developer who wrote this wrote shorter private variables as a convenience. The fact that acceleration is shorter is because we hadn't depended or specified its names at the time this was written. This may be refactored at a certain point. Just know that the String variable names are whatever it is going to be serialized over the network as and referred to by code wanting to access the variables. It is important to be consistent with the String varnames.
