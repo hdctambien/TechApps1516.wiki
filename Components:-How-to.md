@@ -4,6 +4,7 @@ Components are objects used to provide variables and functionality to entities. 
 
 ## Step 1, Create the class
 Create a class that extends the superclass 'Component'. Your constructor shouldn't need any arguments.
+
     package spacegame.map.components;
     import spacegame.map.Entity;
     public class PhysicsComponent extends Component{
