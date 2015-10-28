@@ -17,8 +17,8 @@ Add the variables your component needs. PhysicsComponent has xVel, yVel, xAcc, a
 
     public class PhysicsComponent extends Component{
     	private double xVel;
-	private double yVel;
-	private double xAcc;
-	private double yAcc;
-    ...
+        private double yVel;
+        private double xAcc;
+        private double yAcc;
+        ...
     }
