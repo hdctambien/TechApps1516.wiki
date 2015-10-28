@@ -15,10 +15,10 @@ Create a class that extends the superclass 'Component'. Your constructor shouldn
 ##Step 2, Add variables
 Add the variables your component needs. PhysicsComponent has xVel, yVel, xAcc, and yAcc for representing the velocity and acceleration of an Entity. Some components, like those that extend UpdateComponent, may not use any variables, and just provide update functionality.
 
-   public class PhysicsComponent extends Component{
-	private double xVel;
+    public class PhysicsComponent extends Component{
+    	private double xVel;
 	private double yVel;
 	private double xAcc;
 	private double yAcc;
-   ...
-   }
+    ...
+    }
