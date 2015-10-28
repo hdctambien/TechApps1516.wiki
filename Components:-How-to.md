@@ -66,7 +66,7 @@ This method indicates whether your component contains a variable with the given 
             case "heading":
             case "xAcc":
             case "yAcc":
-            return true;
+                return true;
             default: return false;
         }
     }
