@@ -103,3 +103,11 @@ This method should set the named variable to the value given by a String. If you
 		}
 	}
 
+###3f: Serialize
+This method returns a String that represents all of the data in your component. It is very important that you format your serial String the right way so that the `Component` superclass can successfully deserialize your component without you having to write special parsing code. Make a string out of each variable and its value in a pattern like "variable:value" with each variable-value pair separated by a space. Then return the String. For the PhysicsComponent, this looks like:
+
+	public String serialize() {
+		return "velocityX:"+xVel+" velocityY:"+yVel+" xAcc:"+xAcc+" yAcc:"+yAcc;
+	}
+
+###3g: Equals
