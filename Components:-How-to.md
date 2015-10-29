@@ -207,6 +207,17 @@ Now open up `spacegame.map.Entity` and go to the unserialize() method. Add your 
 					//...
 				}
 
+At this point, test to make sure your component serializes properly. Look at where you put it in the EntityFactory. If you added it to a Ship or Asteroid, you won't need to change any more code. If you added it to an Entity that is not created in `spacegame.test.SerialTest.createTestMap()`, then go to that method and add the entity that has your component. The reason it needs to be in the test map is because that is the map used by the SerialTest Unit tester to test map serialization and subsequent deserialization. Then run the SerialTest. If any of the tests fail, it is most likely because one of your component's methods is not implemented properly (unless the SerialTest runs with failed tests without your component in the map). Here is an example of adding an entity to the `SerialTest.createTestMap()` method:
+
+	private GameMap createTestMap(){
+		GameMap map = new GameMap();
+		EntityFactory factory = new EntityFactory();
+		map.addEntity(factory.createAsteroid());
+		map.addEntity(factory.createShip());
+		//adding another entity, depends on what you did in the EntityFactory
+		map.addEntity(factory.createExampleOtherEntity());
+		return map;
+	}
 Finally, if your entity contains methods that should be called during an update cycle, then add them to an UpdateComponent (Or your can create your own UpdateComponent, but that is beyond the scope of this how-to). In the code below, I add ExampleComponent methods `foo()` and `bar(long timeElapsed)` to the AsteroidUpdateComponent (since ExampleComponent was added to the Asteroid entity). Note that every UpdateComponent has an update() method, and this is where you add your code. Ordering is important in the update method, make sure you plan out the order you want methods called (accelerating before or after moving, for example).
 
 	public void update(long timeElapsed) {
