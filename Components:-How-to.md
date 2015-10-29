@@ -156,4 +156,70 @@ Now we will add some methods that can be used by an UpdateComponent to update th
 
 You may have noticed the convenience methods `double getDouble(String varname)` and `boolean setDouble(String varname)`. These are optional for making a component, but make it a lot easier for developers referencing your component during an update (and also increases the update speed, because numbers aren't converted to Strings and then parsed back). They are optional because the superclass, `Component` has dummy method bodies for them. In addition to the methods listed above, Component also has the convenience methods `boolean hasDouble(String varname)`, `int getInt(String varname)`, `boolean setInt(String varname)`, and `boolean hasInt(String varname)`. These methods operate functionally similar to their analogous raw String required methods (hasVariable(), getVariable(), and setVariable()). If you want to reference a component this way, check to make sure it actually supports these convenience methods first.
 
-##Step 5, Implementing convenience methods [Optional]
+##Step 5, Integrating the component into the system
+Now we must add some code elsewhere to have your new component actually used.
+First open up the class `spacegame.map.EntityFactory`. This is where Entities are created. Add a `public static final String` variable to the list. These Strings are used as keys for the Components when they are added to an Entity's component map. The style syntax (unenforceable, but please follow the pattern) for an ExampleComponent would be `public static final String EXAMPLE = "Example";`
+Here is what this looks like in the EntityFactory file:
+
+    package spacegame.map;
+    import spacegame.map.components.*;
+    public class EntityFactory {
+        public static final String POSITION = "Position";
+        public static final String PHYSICS = "Physics";
+        public static final String POWER = "Power";
+        public static final String FUEL = "Fuel";
+        public static final String UPDATE = "Update";
+        public static final String ASTEROID_UPDATE = "AsteroidUpdate";
+        public static final String SHIP_UPDATE = "ShipUpdate";
+        public static final String RENDER = "Render";
+        public static final String HEADING = "Heading";
+        //the way to add your ExampleComponent reference
+        public static final String EXAMPLE = "Example";
+        //...
+    }
+
+Then add your component to any entity creation methods. This will cause a ship entity or an asteroid entity to contain your component. The Asteroid entity creation method with an added ExampleComponent looks like 
+
+	public Entity createAsteroid(){
+		Entity asteroid = new Entity("Asteroid."+ufid,ufid++);
+		asteroid.addComponent(POSITION, new PositionComponent());
+		asteroid.addComponent(HEADING, new HeadingComponent());
+		asteroid.addComponent(PHYSICS, new PhysicsComponent());
+		asteroid.addComponent(UPDATE, new AsteroidUpdateComponent());
+		asteroid.addComponent(RENDER, new RenderComponent("MayMime.png"));
+		//The added ExampleComponent
+		asteroid.addComponent(EXAMPLE, new ExampleComponent());
+		return asteroid;
+	}
+
+Now open up `spacegame.map.Entity` and go to the unserialize() method. Add your entity to the `switch(key)...case` statement like this:
+
+				switch(key){
+					case EntityFactory.PHYSICS: c = new PhysicsComponent(); break;
+					case EntityFactory.FUEL: c = new FuelComponent(); break;
+					case EntityFactory.POSITION: c = new PositionComponent(); break;
+					case EntityFactory.POWER: c = new PowerComponent(); break;
+					case EntityFactory.RENDER: c = new RenderComponent(null); break;
+					case EntityFactory.HEADING: c = new HeadingComponent(); break;
+					//newly added ExampleComponent
+					case EntityFactory.EXAMPLE: c = new ExampleComponent(); break;
+					case EntityFactory.UPDATE:
+					//...
+				}
+
+Finally, if your entity contains methods that should be called during an update cycle, then add them to an UpdateComponent (Or your can create your own UpdateComponent, but that is beyond the scope of this how-to). In the code below, I add ExampleComponent methods `foo()` and `bar(long timeElapsed)` to the AsteroidUpdateComponent (since ExampleComponent was added to the Asteroid entity). Note that every UpdateComponent has an update() method, and this is where you add your code. Ordering is important in the update method, make sure you plan out the order you want methods called (accelerating before or after moving, for example).
+
+	public void update(long timeElapsed) {
+		PhysicsComponent physics = (PhysicsComponent) getEntity().getComponent("Physics");
+		physics.accelerate(timeElapsed);
+		physics.move(timeElapsed);
+		//Now the new ExampleComponent methods
+		ExampleComponent example = (ExampleComponent) getEntity().getComponent("Example"); //<-whatever EnitityFactory.EXAMPLE is, in fact, probably should be that
+		example.foo();
+		example.bar(timeElapsed);
+	}
+
+Congratulations! You have successfully added a component to the Entity-Component System. The last step is optional.
+
+##Step 6, Implementing convenience methods [Optional]
+
