@@ -111,3 +111,18 @@ This method returns a String that represents all of the data in your component. 
 	}
 
 ###3g: Equals
+Have your component return whether it is equal to another Component (of your type). This is the way the PhysicsComponent equals method was implemented:
+
+	public boolean equals(Object obj){
+		if(obj instanceof PhysicsComponent){
+			boolean equal = true;
+			PhysicsComponent p = (PhysicsComponent) obj;
+			equal = equal && (xVel == p.xVel);
+			equal = equal && (yVel == p.yVel);
+			equal = equal && (xAcc == p.xAcc);
+			equal = equal && (yAcc == p.yAcc);
+			return equal;
+		}else{
+			return false;
+		}
+	}
