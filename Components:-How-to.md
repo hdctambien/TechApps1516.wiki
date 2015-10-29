@@ -1,6 +1,6 @@
 # How to make your own Component
 
-Components are objects used to provide variables and functionality to entities. Entities can have as many components as they need. An example of a Component is the PositionComponent, with posX and posY variables. All components are subclasses of the class 'Component', which provides some standard functionality for all components. For components to be available to all clients and the server, they need to be placed in the project folder 'GameClient'. So far, all components have been placed in the package 'spacegame.map.components'. In this how-to guide, we will use the PhysicsComponent class to illustrate all pieces required for a basic component.
+Components are objects used to provide variables and functionality to entities. Entities can have as many components as they need. An example of a Component is the PositionComponent, with posX and posY variables. All components are subclasses of the class 'Component', which provides some standard functionality for all components. For components to be available to all clients and the server, they need to be placed in the project folder 'GameClient'. So far, all components have been placed in the package 'spacegame.map.components'. For every independent piece of functionality an Entity could have, it should have a component. Do not combine multiple pieces of unrelated variables and functionality into one component. An example of this is the PowerComponent and PhysicsComponent. Imagine that they were combined into one component, the PhysicsAndPowerComponent for the original purpose of including them in an Entity representing a ship. While an Entity representing a ship would need both power and physics, another developer wants to make an asteroid entity with physics behavior and adds a PhysicsAndPowerComponent. This component gives their asteroid a ton of power variables and methods it doesn't need, because asteroids don't have power systems. Combining the needs of two components into reduces entities' modularity and increases bloat and debugging complexity (any bug in power would effect physics and vica versa). Initially in this repository, HeadingComponent was part of PhysicsComponent, but it was split off because stationary entities might want to be oriented a certain way (heading) but don't need to be able to move (physics). In this how-to guide, we will use the PhysicsComponent class to illustrate all pieces required for a basic component.
 
 ## Step 1, Create the class
 Create a class that extends the superclass 'Component'. Your constructor shouldn't need any arguments.
@@ -126,3 +126,31 @@ Have your component return whether it is equal to another Component (of your typ
 			return false;
 		}
 	}
+
+##Step 4, adding update functionality
+Now we will add some methods that can be used by an UpdateComponent to update the variables as the game progresses. Note that a subclass of UpdateComponent will have to be written to call these methods. For a physics object, we are concerned with updating the position, velocity, and acceleration of the entity, using the inputs `long timeElapsed` (in nanoseconds) and `double throttle`. In addition, the physics object will ask its entity for  a position component and a heading component, and get the values `posX`, `posY`, and `heading`. The PhysicsComponent is dependant on a PositionComponent and a HeadingComponent to work properly. It uses the method of its superclass `getEntity()` to get the entity it belongs to, and then get component it needs. Your component may have no dependencies, or it might require the variables of another component. UpdateComponents will have ready access to the `long timeElapsed` in the update loop, so you may use it as an argument for any method that requires adjusting variables based on a time amount. The Physics methods These are the functionality methods in the PhysicsComponent:
+
+	public void move(long timeElapsed) 
+	{
+		Component position = getEntity().getComponent("Position");
+		position.setDouble("posX", position.getDouble("posX") + timeElapsed/(NANO) * xVel );
+		position.setDouble("posY", position.getDouble("posY") + timeElapsed/(NANO) * yVel );
+	}
+	
+	public void accelerate(long timeElapsed)
+	{
+		xVel += timeElapsed/(NANO) * xAcc;
+		yVel += timeElapsed/(NANO) * yAcc;
+	}
+	
+	public void throttleAcceleration(double throttle)
+	{
+		Component head = getEntity().getComponent("Heading");
+		double heading = head.getDouble("heading");
+		xAcc = (throttle/100 * MAX_ACCELERATION) * Math.cos(heading*Math.PI/180);
+		yAcc = (throttle/100 * MAX_ACCELERATION) * Math.sin(heading*Math.PI/180);
+	}
+
+You may have noticed the convenience methods `double getDouble(String varname)` and `boolean setDouble(String varname)`. These are optional for making a component, but make it a lot easier for developers referencing your component during an update (and also increases the update speed, because numbers aren't converted to Strings and then parsed back). They are optional because the superclass, `Component` has dummy method bodies for them. In addition to the methods listed above, Component also has the convenience methods `boolean hasDouble(String varname)`, `int getInt(String varname)`, `boolean setInt(String varname)`, and `boolean hasInt(String varname)`. These methods operate functionally similar to their analogous raw String required methods (hasVariable(), getVariable(), and setVariable()). If you want to reference a component this way, check to make sure it actually supports these convenience methods first.
+
+##Step 5, Implementing convenience methods [Optional]
