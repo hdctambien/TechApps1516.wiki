@@ -222,4 +222,68 @@ Finally, if your entity contains methods that should be called during an update 
 Congratulations! You have successfully added a component to the Entity-Component System. The last step is optional.
 
 ##Step 6, Implementing convenience methods [Optional]
+As mentioned previously, Component has 6 convenience methods for variables (and we could add more at any time for other variable types). The methods are `boolean hasDouble(String varname)`, `double getDouble(String varname)`, `boolean setDouble(String varname, double value)`, `boolean hasInt(String varname)`, `int getInt(String varname)`, and `boolean setInt(String varname, int value)`. Another benefit of using convenience methods when possible is that it reduces the chances of getting a parsing error (usually in the form of a NumberFormatException). Feel free to use this part of the tutorial to add optional convenience to a component that you have made or to one that you wished had convenience methods. First, lets look at what `Component` actually defines these methods as.
 
+	public boolean hasDouble(String name){return false;}
+	public double getDouble(String name){return Double.NaN;}
+	public boolean setDouble(String name, double value){return false;}
+	
+	public boolean hasInt(String name){return false;}
+	public int getInt(String name){return Integer.MIN_VALUE;}
+	public boolean setInt(String name, int value){return false;}
+
+These default 'dummy' methods will get overridden when you implement them in your subclass. Please implement all methods in a trio if you choose to do so. Saying you have a double called 'heading' and then returning NaN for when someone asks for your double 'heading' or false when someone sets 'heading' with a double is quite deceitful. Only implement the double method trio if your Component contains doubles and the int method trio if your Component has ints, otherwise the default functionality provided in `Component` is fine. Here is an example of implementing the double trio methods from the `PositionComponent`:
+
+	@Override
+	public boolean hasDouble(String varname){
+		switch(varname){
+			case "posX": case "posY": return true;
+			default: return false;
+		}
+	}
+	
+	@Override
+	public double getDouble(String varname){
+		switch(varname){
+			case "posX": return posX;
+			case "posY": return posY;
+			default: return Double.NaN;
+		}
+	}
+	
+	@Override
+	public boolean setDouble(String varname,double value){
+		switch(varname){
+			case "posX": posX = value; return true;
+			case "posY": posY = value; return true;
+			default: return false;
+		}
+	}
+
+The `@Override` is a java annotation and is not required for overriding/implementing these methods. Also, for the get methods, if you don't know what to return (as a bad value because you don't have the variable), just use the line `return super.getDouble(varname)` or `return super.getInt(varname)`  Here is an example of the int trio in a hypothetical ExampleComponent:
+
+	@Override
+	public boolean hasInt(String varname){
+		switch(varname){
+			case "foo": case "bar": return true;
+			default: return false;
+		}
+	}
+	
+	@Override
+	public int getInt(String varname){
+		switch(varname){
+			case "foo": return foo;
+			case "bar": return bar;
+			default: return super.getInt(varname);
+		}
+	}
+	
+	@Override
+	public boolean setInt(String varname,int value){
+		switch(varname){
+			case "foo": foo = value; return true;
+			case "bar": bar = value; return true;
+			default: return false;
+		}
+	} 
