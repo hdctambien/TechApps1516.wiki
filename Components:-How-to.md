@@ -72,3 +72,18 @@ This method indicates whether your component contains a variable with the given 
     }
 
 Note that the string variable names aren't necessarily the same as the private variable that PhysicsComponent contains. These variable names were set in our protocol document and the developer who wrote this wrote shorter private variables as a convenience. The fact that acceleration is shorter is because we hadn't depended or specified its names at the time this was written. This may be refactored at a certain point. Just know that the String variable names are whatever it is going to be serialized over the network as and referred to by code wanting to access the variables. It is important to be consistent with the String varnames.
+
+###3d Get Variable
+This method should return the String value of a variable in your component (named by the `String varname`) or null, if you don't have the variable requested. The PhysicsComponent code looks like this:
+
+    public String getVariable(String varname) 
+	{
+		switch(varname)
+		{
+			case "velocityX": return Double.toString(xVel);
+			case "velocityY": return Double.toString(yVel);
+			case "xAcc": return Double.toString(xAcc);
+			case "yAcc": return Double.toString(yAcc);
+			default: return null;
+		}
+	}
