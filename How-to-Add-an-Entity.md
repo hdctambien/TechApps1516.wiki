@@ -1,4 +1,4 @@
-# How To Create An Entity
+# How To Add An Entity
 In this tutorial you will learn how to add a method to the EntityFactory to create a new type of Entity preset with certain components. Creating an Entity from the EntityFactory is relatively straightforward, just call one of its creation methods like `createAsteroid()` or `createShip()`.
 ##Create the method
 First create a method in the EntityFactory that returns an Entity, the signature should look like this: `public Entity createExample()`, replacing Example with the Entity "type" (such as Ship or Asteroid). In addition, add lines for constructing the Entity and returning it. The EntityFactory has a private method for making an Entity with the specified type name, called `private Entity createEntity(String name)`. Use this to construct your Entity because it also gives the Entity a proper ufid that makes it unique from other entities. You bare-bones method should look something like this:
