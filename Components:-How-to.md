@@ -178,7 +178,7 @@ Here is what this looks like in the EntityFactory file:
         //...
     }
 
-Then add your component to any entity creation methods. This will cause a ship entity or an asteroid entity to contain your component. The Asteroid entity creation method with an added ExampleComponent looks like 
+Then add your component to any entity creation methods. This will cause a ship entity or an asteroid entity to contain your component. You can also [add a new Entity](https://github.com/hdctambien/TechApps1516/wiki/How-to-Add-an-Entity) and add your component to that. The Asteroid entity creation method with an added ExampleComponent looks like 
 
 	public Entity createAsteroid(){
 		Entity asteroid = new Entity("Asteroid."+ufid,ufid++);
