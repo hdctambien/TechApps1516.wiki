@@ -22,3 +22,20 @@ Congratulations, now you have an entity with components. The following steps are
 ##Update components
 If you would like your components and entity to update, you should add an UpdateComponent. You can either use a preexisting UpdateComponent like ShipUpdateComponent or AsteroidUpdateComponent, or you can write your own. Writing an UpdateComponent is beyond the scope of this tutorial and will be covered later. Only use a preexisting update component if you have all of the other components it requires. For example, AsteroidUpdateComponent requires a PhysicsComponent, which in turn requires a PositionComponent and a HeadingComponent. Add them to an Entity with the field `EntityFactory.UPDATE` as a key.
 ##Referencing other entities
+You can also make an Entity that references other entities. Currently there are no true game entities that reference other entities, referenced entities have only been used for testing the components that make entity-referencing possible. The components used to reference entities are the `EntityReferenceComponent` for referencing a single Entity and the `MultipleReferenceComponent` for representing a list of categorically similar entities (like a spaceship referring to all of its guns). An Entity creation method may make entity references, or entity references could be made after. When the references are a list of subservient pieces to a larger entity, they should be all created in the larger entities creation method (like guns on a ship). When the entity reference is to closely bonded peers, the referencing should take place after creation of each entity in separate methods (Like the cooperating team of a Mission Control and a spaceship). All entities need to be added to the map, so if multiple entities are created in the same method as described above, return an array of entities so they can all be added to the GameMap. Reference components take two arguments, the String entity name(s) and the reference(s) to the actual Entity/entities. Add them to an entity with the constant String prefix of REF_HEADER for an EntityReferenceComponent or LIST_REF_HEADER for a MultipleReferenceComponent followed by a descriptive string of the entity/entities you are referencing. The MultipleReferenceComponent entity creation test method illustrates most of the design features mentioned above:
+
+	public Entity[] createMultipleReferenceSerialTest(){
+		Entity test = createEntity("TestMaster");
+		Entity ref = createEntity("TestSlave");
+		Entity ref2 = createEntity("TestSlave");
+		Entity ref3 = createEntity("TestSlave");
+		test.addComponent(HEADING, new HeadingComponent());
+		ref.addComponent(POSITION, new PositionComponent());
+		ref2.addComponent(POSITION, new PositionComponent());
+		ref3.addComponent(POSITION, new PositionComponent());
+		test.addComponent(LIST_REF_HEADER+"testSlaves", new MultipleReferenceComponent(
+				new String[]{ref.getName(),ref2.getName(),ref3.getName()},
+				new Entity[]{ref,ref2,ref3}));
+		ref.addComponent(REF_HEADER+"testMaster", new EntityReferenceComponent(test.getName(),test));
+		return new Entity[]{test,ref,ref2,ref3};
+	} 
