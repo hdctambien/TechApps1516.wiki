@@ -220,7 +220,7 @@ At this point, test to make sure your component serializes properly. Look at whe
 		map.addEntity(factory.createExampleOtherEntity());
 		return map;
 	}
-Finally, if your entity contains methods that should be called during an update cycle, then add them to an UpdateComponent (Or your can create your own UpdateComponent, but that is beyond the scope of this how-to). In the code below, I add ExampleComponent methods `foo()` and `bar(long timeElapsed)` to the AsteroidUpdateComponent (since ExampleComponent was added to the Asteroid entity). Note that every UpdateComponent has an update() method, and this is where you add your code. Ordering is important in the update method, make sure you plan out the order you want methods called (accelerating before or after moving, for example).
+Finally, if your entity contains methods that should be called during an update cycle, then add them to an UpdateComponent (Or your can [create your own UpdateComponent](https://github.com/hdctambien/TechApps1516/wiki/How-to-make-an-UpdateComponent), but that is beyond the scope of this how-to). In the code below, I add ExampleComponent methods `foo()` and `bar(long timeElapsed)` to the AsteroidUpdateComponent (since ExampleComponent was added to the Asteroid entity). Note that every UpdateComponent has an update() method, and this is where you add your code. Ordering is important in the update method, make sure you plan out the order you want methods called (accelerating before or after moving, for example).
 
 	public void update(long timeElapsed) {
 		PhysicsComponent physics = (PhysicsComponent) getEntity().getComponent("Physics");
