@@ -52,7 +52,24 @@ The `update(long timeElapsed)` method is the heart of your UpdateComponent. Depe
 		physics.move(timeElapsed);		
 	}
 
-##Step 4: Integrating into map deserialization
+##Step 4: Integrating into Entity unserialize() and Entity creation in EntityFactory
+The final thing you need to do is add some code to the GameMap deserialization method to use your new UpdateComponent. Go to the method in `spacegame.map.Entity.unserialize(String serial)`. Find this part in the switch(key) statement and replace the ExampleUpdateComponent code with yours (Note, there may be more update components than listed at the time this tutorial was made):
 
+	case EntityFactory.UPDATE:
+		update = true;
+		switch(data[2]){
+			case EntityFactory.ASTEROID_UPDATE:
+				c = new AsteroidUpdateComponent();
+				break;
+			case EntityFactory.SHIP_UPDATE:
+				c = new ShipUpdateComponent();
+				break;
+			case EntityFactory.EXAMPLE_UPDATE:
+				c = new ExampleUpdateComponent();
+				break;
+			default:
+				throw new RuntimeException("Unknown Update Component: "+key);
+		}
+		break;
 
- 
+ You will also want to add your UpdateComponent to the Entity type it will be updating. Do this in the entity's creation method in the EntityFactory. For more information regarding this, see the [tutorial for creating an Entity](https://github.com/hdctambien/TechApps1516/wiki/How-to-Add-an-Entity).
