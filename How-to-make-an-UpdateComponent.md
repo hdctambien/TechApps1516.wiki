@@ -17,4 +17,9 @@ Make a class that extends UpdateComponent (prefferably in the package `spacegame
      }
 
 ##Step 2: implement required UpdateComponent methods
-One of the unique features of an UpdateComponent is that it shouldn't contain any variables. The superclass, `UpdateComponent` implements some of the abstract methods of Component, which makes UpdateComponent quite light-weight compared to other components.
+One of the unique features of an UpdateComponent is that it shouldn't contain any variables. The superclass, `UpdateComponent` implements some of the abstract methods of Component, which makes UpdateComponent quite light-weight compared to other components. Right now, we will focus on the 3 methods still required by Component, namely clone(), serialize(), and equals(). All instances of your subclass of UpdateComponent should be equal because they hold no variables. For clone all you need to do is return a new instance of your subclass of UpdateComponent, and for equals return true if the given object is and instance of your subclass of UpdateComponent. The UpdateComponent serialize() method returns slightly differently than other Component serialize() methods return. Instead of returning variables and values (for you have none) just return the name of your component as listed in the EntityFactory. You will first need to create this variable as a public static final String. naming conventions are ASTEROID_UPDATE for the variable name and "AsteroidUpdate" for the String value. EntityFactory should look like this:
+
+	public static final String ASTEROID_UPDATE = "AsteroidUpdate";
+	public static final String SHIP_UPDATE = "ShipUpdate";
+
+ 
