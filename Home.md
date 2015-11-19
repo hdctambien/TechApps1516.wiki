@@ -6,3 +6,4 @@ Here are some of our how to tutorials:
 * [Add an Entity](https://github.com/hdctambien/TechApps1516/wiki/How-to-Add-an-Entity)
 * [Setup a Client](https://github.com/hdctambien/TechApps1516/wiki/How-to-set-up-client)
 * [Make an UpdateComponent](https://github.com/hdctambien/TechApps1516/wiki/How-to-make-an-UpdateComponent)
+In addition, there is an article for [general, high-level use of the Entity and Component classes](https://github.com/hdctambien/TechApps1516/wiki/General-use-of-Entities-and-Components).
