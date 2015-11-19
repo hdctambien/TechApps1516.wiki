@@ -23,4 +23,5 @@ The Entity class has methods for entity specific properties, getting Components,
 * `boolean hasVariable(varname)` returns true if any of its components has the variable specified.
 * `String getVariable(varname)` returns the String value of the variable specified held by one of its components. Note that if the entity has multiple components both holding a variable with the same name, only one of them will return that variable. This shouldn't happen because Component writers are instructed not make Components with the same variable names, but that doesn't mean that it won't happen at some point. It has happened in the past when heading was taken out of the PhysicsComponent and put in the HeadingComponent and the PhysicsComponent wasn't modified correctly.
 * `boolean setVariable(varname)` loops through its components, if the component has a variable, it calls the components set variable method and returns its response. If none of the components have the variable it will return false.
+
 These are all the Entity and Component methods you need to know about!
