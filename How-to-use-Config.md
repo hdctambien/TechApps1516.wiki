@@ -1,1 +1,2 @@
 # How to use Config
+The Config class in the package `spacegame.util` provides functionality for loading configuration data from a file, saving configuration data, and provides many methods for accessing and modifying the configuration data. This tutorial explains how to use the Config class and the config files it creates to make your part of the project configurable by users and developers for convenience. Instead of recompiling to update variables like the protocol port, server IP address, etc.
