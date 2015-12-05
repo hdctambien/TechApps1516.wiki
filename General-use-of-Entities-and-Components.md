@@ -1,6 +1,8 @@
 # Entities and Components
 This tutorial presents usage of methods involving the Entity and Component classes for getting variables and other functionality for those of us programming at the high-level. These methods can be used in writing components, as well as getting variables from Entities and Components in order to draw them or otherwise graphically display their value. This tutorial also discusses some of the common components and what variables they contain. Not all Component and Entity methods are discussed, only those pertaining to high-level usage will be mentioned. sync(), serialize(), and others are only used by the update loop and networking code and should be left alone by GUI code.
-##Part 1: Component level methods
+
+## Part 1: Component level methods
+
 We will start with component methods and proceed to Entity methods, because some of the Entity methods will make more sense. You can get a Component (in this example, a PositionComponent) from an Entity entity by writing `entity.getComponent(EntityFactory.POSITION)`. Once you have a Component, you can...
 * `Entity getEntity()` This method will return the Entity the Component belongs to.
 * `boolean hasVariable(String varname)` will return whether or not a component has a variable with the given name
@@ -13,7 +15,9 @@ Component also contains some optionally implemented methods that may or may not 
 * `boolean hasInt(String varname)` analogous to hasDouble except with ints.
 * `int getInt(String varname)` analogous to getDouble except it will return Integer.MIN_VALUE if it doesn't have the int.
 * `boolean setInt(String varname, int value)` analogous to setDouble except with ints.
-##Part 2: Entity level methods
+
+## Part 2: Entity level methods
+
 The Entity class has methods for entity specific properties, getting Components, and getting the variables of components without even asking for a specific component (and more stuff that is used behind-the-scenes in the low-level networking an update code). The Entity methods used at a high-level are:
 * `String getName()` returns the name of the entity.
 * `int getUFID()` returns the unique factory identifier of the Entity
